@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Settings for My Movie Shelf: connect a TMDB API key, back up or restore your movie collection, and read the credits.">
+  <title>Settings · My Movie Shelf</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page page--settings">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="My Movie Shelf home">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">My Movie Shelf</span>
+      </a>
+
+      <nav class="tabs" aria-label="Main navigation">
+        <a class="tab" href="index.html">Home</a>
+        <a class="tab" href="search.html">Catalog</a>
+        <a class="tab" href="wishlist.html">Wishlist <span class="tab__count" data-count="wishlist">0</span></a>
+        <a class="tab" href="watched.html">Watched <span class="tab__count" data-count="watched">0</span></a>
+        <a class="tab" href="favourites.html">Favourites <span class="tab__count" data-count="favourites">0</span></a>
+        <a class="tab is-active" href="settings.html" aria-current="page">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="page-title">
+      <p class="eyebrow">The Librarian's Desk</p>
+      <h1>Settings</h1>
+      <p class="lede">Connect your TMDB key, keep a backup of the shelf, and read the fine print.</p>
+    </header>
+
+    <noscript>
+      <p class="notice notice--error">This page needs JavaScript to save your settings.</p>
+    </noscript>
+
+    <!-- ================= API key ================= -->
+    <section class="panel" aria-labelledby="key-heading">
+      <h2 id="key-heading">TMDB API key</h2>
+      <p>
+        The catalog is powered by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">The Movie Database (TMDB)</a>.
+        A free API key is needed to search movies. Your key is stored only in this browser's
+        localStorage and is sent only to TMDB when the app makes a request.
+      </p>
+
+      <ol class="steps">
+        <li>Create a free account at <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener noreferrer">themoviedb.org</a>.</li>
+        <li>Open <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">Settings &rarr; API</a> and request an API key (choose the developer option).</li>
+        <li>Copy the <strong>API Key (v3 auth)</strong> and paste it below.</li>
+      </ol>
+
+      <form class="form" id="key-form" novalidate>
+        <div class="field">
+          <label class="label" for="api-key">API key</label>
+          <input
+            class="input"
+            id="api-key"
+            name="api-key"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Paste your TMDB v3 API key"
+            aria-describedby="key-help">
+          <p class="help" id="key-help">The key is never written into the page source or shared anywhere else.</p>
+        </div>
+
+        <div class="button-row">
+          <button class="btn btn--primary" type="submit" id="save-key">Save key</button>
+          <button class="btn" type="button" id="test-key">Test key</button>
+          <button class="btn btn--danger" type="button" id="remove-key">Remove key</button>
+        </div>
+      </form>
+
+      <p class="status" id="key-status" aria-live="polite">Checking&hellip;</p>
+      <p class="notice" id="key-message" role="status" hidden></p>
+    </section>
+
+    <!-- ================= Data ================= -->
+    <section class="panel" aria-labelledby="data-heading">
+      <h2 id="data-heading">Your shelf data</h2>
+      <p>
+        Every movie, rating, note and list flag lives in this browser. Export a JSON backup before
+        clearing your browser data or moving to another device.
+      </p>
+
+      <dl class="ledger" aria-label="Library totals">
+        <div class="ledger__row">
+          <dt>On the shelf</dt>
+          <dd data-count="total">0</dd>
+        </div>
+        <div class="ledger__row">
+          <dt>Wishlist</dt>
+          <dd data-count="wishlist">0</dd>
+        </div>
+        <div class="ledger__row">
+          <dt>Watched</dt>
+          <dd data-count="watched">0</dd>
+        </div>
+        <div class="ledger__row">
+          <dt>Favourites</dt>
+          <dd data-count="favourites">0</dd>
+        </div>
+      </dl>
+
+      <div class="data-grid">
+        <div class="data-card">
+          <h3>Export</h3>
+          <p>Download the whole collection as a readable JSON file.</p>
+          <button class="btn" type="button" id="export-data">Export backup</button>
+        </div>
+
+        <div class="data-card">
+          <h3>Import</h3>
+          <p>Restore a backup, either merged with the current shelf or as a clean replacement.</p>
+          <div class="field field--tight">
+            <label class="label" for="import-file">Backup file</label>
+            <input class="input input--file" id="import-file" type="file" accept=".json,application/json">
+          </div>
+
+          <div class="import-preview" id="import-preview" hidden>
+            <p class="import-preview__file" id="import-file-name"></p>
+
+            <fieldset class="choice">
+              <legend class="label">Import mode</legend>
+              <label class="radio">
+                <input type="radio" name="import-mode" value="merge" checked>
+                <span><strong>Merge</strong> &mdash; keep the current shelf and add or update movies from the backup.</span>
+              </label>
+              <label class="radio">
+                <input type="radio" name="import-mode" value="replace">
+                <span><strong>Replace</strong> &mdash; delete the current shelf and use only the backup.</span>
+              </label>
+            </fieldset>
+
+            <div class="button-row">
+              <button class="btn btn--primary" type="button" id="confirm-import">Import</button>
+              <button class="btn btn--ghost" type="button" id="cancel-import">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="notice" id="data-message" role="status" hidden></p>
+
+      <div class="danger-zone">
+        <h3>Clear the shelf</h3>
+        <p>Removes every saved movie from this browser. Your API key and cached genres stay put.</p>
+        <button class="btn btn--danger" type="button" id="clear-all" aria-expanded="false" aria-controls="clear-confirm">
+          Clear all movies
+        </button>
+
+        <div class="confirm" id="clear-confirm" role="group" aria-labelledby="clear-confirm-text" hidden>
+          <p id="clear-confirm-text">
+            <strong>Are you sure?</strong> This deletes all saved movies from this browser and cannot be
+            undone. Export a backup first if you might need them.
+          </p>
+          <div class="button-row">
+            <button class="btn btn--danger" type="button" id="confirm-clear">Yes, delete everything</button>
+            <button class="btn btn--ghost" type="button" id="cancel-clear">Keep my shelf</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= About ================= -->
+    <section class="panel panel--about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About &amp; credits</h2>
+      <p>
+        My Movie Shelf is a small, local-first movie tracker: search TMDB, keep a wishlist, mark what
+        you have watched, and arrange favourites on a vintage bookshelf. There are no accounts and
+        no tracking &mdash; your shelf stays in this browser.
+      </p>
+      <p class="attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      <p>
+        Movie metadata and poster artwork come from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>.
+        Posters are loaded from <span class="mono">image.tmdb.org</span>.
+      </p>
+      <p>
+        Typefaces: Playfair Display, Special Elite and EB Garamond, served by Google Fonts.
+        The paper grain, shelf wood and other decoration are drawn with CSS only.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for quiet evenings and long shelves. No accounts, no tracking.</p>
+  </footer>
+
+  <div class="toast" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

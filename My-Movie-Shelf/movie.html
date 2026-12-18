@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A full catalogue card for one film on My Movie Shelf: cast, trailer, streaming providers, ratings and recommendations.">
+  <title>Movie details · My Movie Shelf</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page page--movie" data-page="movie">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="My Movie Shelf home">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">My Movie Shelf</span>
+      </a>
+
+      <nav class="tabs" id="main-tabs" aria-label="Main navigation">
+        <a class="tab" href="index.html">Home</a>
+        <a class="tab" href="search.html">Catalog</a>
+        <a class="tab" href="wishlist.html">Wishlist <span class="tab__count" data-count="wishlist">0</span></a>
+        <a class="tab" href="watched.html">Watched <span class="tab__count" data-count="watched">0</span></a>
+        <a class="tab" href="favourites.html">Favourites <span class="tab__count" data-count="favourites">0</span></a>
+        <a class="tab" href="settings.html">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <p class="movie-back"><a href="index.html">&larr; Back to the shelf</a></p>
+
+    <div class="catalog-loading" id="movie-loading" role="status">
+      <span class="catalog-spinner" aria-hidden="true"></span>
+      <span>Opening the catalogue drawer&hellip;</span>
+    </div>
+
+    <div id="movie-error" role="alert" hidden></div>
+
+    <article id="movie-content" hidden>
+      <header class="movie-heading">
+        <p class="eyebrow">Catalogue card</p>
+        <h1 class="movie-title" id="movie-title"></h1>
+        <p class="movie-tagline" id="movie-tagline" hidden></p>
+      </header>
+
+      <div class="catalogue-card">
+        <div class="catalogue-card__poster" id="movie-poster"></div>
+
+        <div class="catalogue-card__body">
+          <p class="movie-meta" id="movie-meta"></p>
+          <p class="movie-overview" id="movie-overview"></p>
+
+          <dl class="movie-facts">
+            <div class="movie-fact">
+              <dt>TMDB score</dt>
+              <dd id="movie-score">&mdash;</dd>
+            </div>
+            <div class="movie-fact">
+              <dt>Votes</dt>
+              <dd id="movie-votes">&mdash;</dd>
+            </div>
+            <div class="movie-fact">
+              <dt>Director</dt>
+              <dd id="movie-director">Unknown</dd>
+            </div>
+          </dl>
+
+          <p class="movie-links" id="movie-links" hidden>
+            <a class="btn btn--small" id="movie-trailer" href="#" target="_blank" rel="noopener noreferrer" hidden>Watch trailer on YouTube</a>
+            <a class="btn btn--small" id="movie-imdb" href="#" target="_blank" rel="noopener noreferrer" hidden>IMDb page</a>
+          </p>
+
+          <section class="movie-providers" id="movie-providers" aria-labelledby="providers-heading" hidden>
+            <p class="label" id="providers-heading">Where to watch in <span id="movie-region"></span></p>
+            <ul class="provider-list" id="provider-list"></ul>
+          </section>
+
+          <div class="detail-actions" id="movie-actions" role="group" aria-label="Shelf actions">
+            <button class="btn btn--small" type="button" data-movie-action="wishlist" aria-pressed="false">Add to wishlist</button>
+            <button class="btn btn--small" type="button" data-movie-action="watched" aria-pressed="false">Mark watched</button>
+            <button class="btn btn--small" type="button" data-movie-action="favourite" aria-pressed="false">Favourite</button>
+          </div>
+
+          <div class="detail-rating">
+            <div class="detail-rating__head">
+              <span class="label">Your rating</span>
+              <span class="detail-rating__text" id="movie-rating-text">No rating</span>
+            </div>
+            <div class="stars" id="movie-stars" role="group" aria-label="Rate this movie">
+              <button class="star" type="button" data-rating="1" aria-label="Rate 1 star">&#9733;</button>
+              <button class="star" type="button" data-rating="2" aria-label="Rate 2 stars">&#9733;</button>
+              <button class="star" type="button" data-rating="3" aria-label="Rate 3 stars">&#9733;</button>
+              <button class="star" type="button" data-rating="4" aria-label="Rate 4 stars">&#9733;</button>
+              <button class="star" type="button" data-rating="5" aria-label="Rate 5 stars">&#9733;</button>
+            </div>
+          </div>
+
+          <div class="detail-note">
+            <label class="label" for="movie-note">Your note</label>
+            <textarea class="input detail-note__input" id="movie-note" rows="3" maxlength="5000" placeholder="A line about this film&hellip;"></textarea>
+            <p class="help detail-note__status" id="movie-note-status" aria-live="polite">Notes save automatically.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="home-section movie-section" id="cast-section" aria-labelledby="cast-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">On the bill</p>
+            <h2 id="cast-heading">Top cast</h2>
+          </div>
+        </div>
+        <ul class="cast-grid" id="cast-list"></ul>
+      </section>
+
+      <section class="home-section movie-section" id="recommendations-section" aria-labelledby="recommendations-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">If you liked this</p>
+            <h2 id="recommendations-heading">More like this</h2>
+          </div>
+        </div>
+        <div class="recommendation-scroll" tabindex="0" role="group" aria-label="More like this: scroll horizontally to see every film">
+          <ul class="recommendation-list" id="recommendations"></ul>
+        </div>
+      </section>
+    </article>
+
+    <noscript>
+      <p class="notice notice--error">This page needs JavaScript to load the catalogue card from TMDB.</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for quiet evenings and long shelves. No accounts, no tracking.</p>
+  </footer>
+
+  <div class="toast" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/movie.js"></script>
+</body>
+</html>

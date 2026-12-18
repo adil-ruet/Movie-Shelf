@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The films you love most on My Movie Shelf, marked with hearts and arranged on vintage genre shelves.">
+  <title>Favourites · My Movie Shelf</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page page--list page--favourites" data-list="favourite">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="My Movie Shelf home">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">My Movie Shelf</span>
+      </a>
+
+      <nav class="tabs" id="main-tabs" aria-label="Main navigation">
+        <a class="tab" href="index.html">Home</a>
+        <a class="tab" href="search.html">Catalog</a>
+        <a class="tab" href="wishlist.html">Wishlist <span class="tab__count" data-count="wishlist">0</span></a>
+        <a class="tab" href="watched.html">Watched <span class="tab__count" data-count="watched">0</span></a>
+        <a class="tab is-active" href="favourites.html" aria-current="page">Favourites <span class="tab__count" data-count="favourites">0</span></a>
+        <a class="tab" href="settings.html">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="page-title">
+      <p class="eyebrow">Well loved</p>
+      <h1>Favourites</h1>
+      <p class="lede">The films you would press into someone&rsquo;s hands, marked with a heart on the shelf.</p>
+    </header>
+
+    <noscript>
+      <p class="notice notice--error">This page needs JavaScript to read your favourites from this browser.</p>
+    </noscript>
+
+    <section class="list-toolbar" aria-label="Filter and sort shelves">
+      <div class="list-toolbar__field">
+        <label class="label" for="genre-filter">Genre</label>
+        <select class="input input--select" id="genre-filter">
+          <option value="all">All genres</option>
+        </select>
+      </div>
+
+      <div class="list-toolbar__field">
+        <label class="label" for="sort-order">Sort shelves</label>
+        <select class="input input--select" id="sort-order">
+          <option value="newest" selected>Newest first</option>
+          <option value="title">Title A&ndash;Z</option>
+          <option value="year">Newest release</option>
+          <option value="rating">Highest rating</option>
+        </select>
+      </div>
+
+      <p class="list-count" id="list-count" aria-live="polite"></p>
+    </section>
+
+    <section class="home-section" aria-labelledby="list-shelves-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">By genre</p>
+          <h2 id="list-shelves-heading">On these shelves</h2>
+        </div>
+      </div>
+      <div class="genre-shelves" id="list-shelves"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for quiet evenings and long shelves. No accounts, no tracking.</p>
+  </footer>
+
+  <div class="toast" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/lists.js"></script>
+</body>
+</html>

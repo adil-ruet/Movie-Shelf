@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="My Movie Shelf: your own vintage film library, with a wishlist, watched list, favourites, ratings and genre shelves.">
+  <title>Home · My Movie Shelf</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page page--home" data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="My Movie Shelf home">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">My Movie Shelf</span>
+      </a>
+
+      <nav class="tabs" id="main-tabs" aria-label="Main navigation">
+        <a class="tab is-active" href="index.html" aria-current="page">Home</a>
+        <a class="tab" href="search.html">Catalog</a>
+        <a class="tab" href="wishlist.html">Wishlist <span class="tab__count" data-count="wishlist">0</span></a>
+        <a class="tab" href="watched.html">Watched <span class="tab__count" data-count="watched">0</span></a>
+        <a class="tab" href="favourites.html">Favourites <span class="tab__count" data-count="favourites">0</span></a>
+        <a class="tab" href="settings.html">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <noscript>
+      <p class="notice notice--error">This page needs JavaScript to read your shelf from this browser.</p>
+    </noscript>
+
+    <!-- ================= Welcome ================= -->
+    <section class="welcome-banner" aria-labelledby="welcome-heading">
+      <div class="welcome-banner__copy">
+        <p class="eyebrow">The front desk</p>
+        <h1 id="welcome-heading">Your own little film library</h1>
+        <p class="lede">
+          Everything you want to watch, everything you have seen, and the films you keep close.
+          No accounts, no algorithms &mdash; just your shelf.
+        </p>
+        <div class="button-row">
+          <a class="btn btn--primary" href="search.html">Browse the catalog</a>
+          <a class="btn btn--ghost" href="settings.html">Library settings</a>
+        </div>
+      </div>
+      <div class="welcome-banner__seal" aria-hidden="true">
+        <span>My</span>
+        <strong>Movie</strong>
+        <span>Shelf</span>
+      </div>
+    </section>
+
+    <!-- ================= Stats ================= -->
+    <dl class="stat-row" aria-label="Collection totals">
+      <div class="stat">
+        <dt>On the shelf</dt>
+        <dd data-stat="total">0</dd>
+      </div>
+      <div class="stat">
+        <dt>Wishlist</dt>
+        <dd data-stat="wishlist">0</dd>
+      </div>
+      <div class="stat">
+        <dt>Watched</dt>
+        <dd data-stat="watched">0</dd>
+      </div>
+      <div class="stat">
+        <dt>Favourites</dt>
+        <dd data-stat="favourites">0</dd>
+      </div>
+      <div class="stat stat--rating">
+        <dt>Avg rating</dt>
+        <dd data-stat="average">&mdash;</dd>
+      </div>
+    </dl>
+
+    <!-- ================= Pick one ================= -->
+    <section class="pick-panel" aria-labelledby="pick-heading">
+      <div class="pick-panel__copy">
+        <p class="eyebrow">Blind date</p>
+        <h2 id="pick-heading">Pick one for me</h2>
+        <p>Let the shelf choose a film from your wishlist and open its card. No scrolling, no deciding.</p>
+      </div>
+      <div class="pick-panel__action">
+        <button class="btn btn--primary" type="button" id="pick-random" disabled>Pick from my wishlist</button>
+        <p class="help" id="pick-status" aria-live="polite">Checking your wishlist&hellip;</p>
+      </div>
+    </section>
+
+    <div id="home-empty" hidden></div>
+
+    <!-- ================= Suggested for you ================= -->
+    <section class="home-section suggestion-section" id="suggestions-section" aria-labelledby="suggestions-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">From your shelf&rsquo;s taste</p>
+          <h2 id="suggestions-heading">Suggested for you</h2>
+        </div>
+        <p class="results-count" id="suggestions-count"></p>
+      </div>
+      <p class="suggestion-status" id="suggestions-status" role="status" aria-live="polite" hidden></p>
+      <div class="recommendation-scroll suggestion-scroll" id="suggestions-scroll" tabindex="0" role="group" aria-label="Suggested films: scroll horizontally to see every pick" hidden>
+        <ul class="recommendation-list" id="suggestions-list"></ul>
+      </div>
+    </section>
+
+    <!-- ================= Recently added ================= -->
+    <section class="home-section" id="recent-section" aria-labelledby="recent-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Latest arrivals</p>
+          <h2 id="recent-heading">Recently added</h2>
+        </div>
+        <p class="results-count" id="recent-count"></p>
+      </div>
+      <div id="recent-shelf"></div>
+    </section>
+
+    <!-- ================= Genres ================= -->
+    <section class="home-section" id="genre-section" aria-labelledby="genre-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Every spine on the shelf</p>
+          <h2 id="genre-heading">Browse by genre</h2>
+        </div>
+      </div>
+      <div class="genre-shelves" id="genre-shelves"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for quiet evenings and long shelves. No accounts, no tracking.</p>
+  </footer>
+
+  <div class="toast" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/suggest.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

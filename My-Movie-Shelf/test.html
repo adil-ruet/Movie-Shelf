@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Development harness for the My Movie Shelf 3D shelf and detail card.">
+  <title>3D shelf test · My Movie Shelf</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* The harness has no API key; keep the shared banner out of the way. */
+    .key-banner { display: none; }
+    .test-note { max-width: 62ch; }
+    .test-shelf-wrap { min-height: 320px; }
+  </style>
+</head>
+<body class="page page--home" data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="My Movie Shelf home">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">My Movie Shelf</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <section class="home-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Development harness</p>
+          <h1>3D shelf test</h1>
+        </div>
+      </div>
+      <p class="test-note">
+        Eight fake movies are checked here: eight books on a wooden shelf. Click or press Enter on a
+        book to slide it out, drag it to turn it, use <strong>Flip</strong> and <strong>Reset</strong>,
+        then <strong>Open</strong> the cover to read its card. Escape or a click outside closes it.
+        This page only seeds the fake shelf when your collection is empty, so a real shelf is left alone.
+      </p>
+      <div class="button-row">
+        <button class="btn btn--primary" type="button" id="test-seed">Load 8 test movies</button>
+        <button class="btn btn--ghost" type="button" id="test-clear">Clear the shelf</button>
+      </div>
+      <p class="help" id="test-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="home-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Step 1–8</p>
+          <h2>Test shelf</h2>
+        </div>
+        <p class="results-count" id="test-count"></p>
+      </div>
+      <div class="test-shelf-wrap" id="test-shelf"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var storage = window.MovieStorage;
+      var ui = window.MovieUI;
+      var shelfEl = document.getElementById('test-shelf');
+      var countEl = document.getElementById('test-count');
+      var statusEl = document.getElementById('test-status');
+
+      var FAKE = [
+        {
+          id: 120467, title: 'The Grand Budapest Hotel', year: 2014,
+          genres: ['Comedy', 'Drama'], poster_path: '',
+          overview: 'A concierge and a lobby boy tumble through a painted republic to protect a priceless painting and an old hotel\u2019s manners.',
+          wishlist: false, watched: true, favourite: true, rating: 5,
+          note: 'A perfect little pastry of a film.', addedAt: '2026-01-04T10:00:00.000Z', watchedAt: '2026-01-08T21:00:00.000Z'
+        },
+        {
+          id: 27205, title: 'Inception', year: 2010,
+          genres: ['Science Fiction', 'Action', 'Thriller'], poster_path: '/this-poster-does-not-exist.jpg',
+          overview: 'A thief who steals secrets through dream-sharing is offered one last job: plant an idea instead of taking one.',
+          wishlist: false, watched: true, favourite: false, rating: 4,
+          note: '', addedAt: '2026-01-11T09:30:00.000Z', watchedAt: '2026-01-12T20:00:00.000Z'
+        },
+        {
+          id: 129, title: 'Spirited Away', year: 2001,
+          genres: ['Animation', 'Fantasy'], poster_path: '',
+          overview: 'A girl wanders into a world of spirits and must work in a bathhouse to win back her parents and her name.',
+          wishlist: false, watched: false, favourite: true, rating: 5,
+          note: '', addedAt: '2026-01-12T18:15:00.000Z'
+        },
+        {
+          id: 76341, title: 'Mad Max: Fury Road', year: 2015,
+          genres: ['Action', 'Adventure'], poster_path: '',
+          overview: 'In a desert wasteland, a drifter and a runaway commander flee a warlord in a chase that never stops moving.',
+          wishlist: false, watched: true, favourite: false, rating: 4,
+          note: '', addedAt: '2026-01-15T22:10:00.000Z', watchedAt: '2026-01-16T22:30:00.000Z'
+        },
+        {
+          id: 496243, title: 'Parasite', year: 2019,
+          genres: ['Thriller', 'Drama', 'Comedy'], poster_path: '',
+          overview: 'A poor family quietly moves into a wealthy household, one small lie at a time, until the house shows what it has been hiding.',
+          wishlist: true, watched: false, favourite: false, rating: 0,
+          note: '', addedAt: '2026-01-18T08:45:00.000Z'
+        },
+        {
+          id: 999001, title: 'The Curious Case of the Extremely Long Film Title That Keeps Going and Going', year: 2021,
+          genres: ['Mystery'], poster_path: '',
+          overview: 'A deliberately overlong title to check that spine type, cover type and back cover all wrap or truncate without breaking the book.',
+          wishlist: true, watched: false, favourite: false, rating: 0,
+          note: '', addedAt: '2026-01-20T12:00:00.000Z'
+        },
+        {
+          id: 653, title: 'Nosferatu', year: 1922,
+          genres: ['Horror'], poster_path: '',
+          overview: 'A clerk travels to a remote castle, where a shadowy count signs for a house in town and something older follows him by sea.',
+          wishlist: false, watched: true, favourite: false, rating: 3,
+          note: 'The shadows still work.', addedAt: '2026-01-22T19:20:00.000Z', watchedAt: '2026-01-23T19:20:00.000Z'
+        },
+        {
+          id: 545611, title: 'Everything Everywhere All at Once', year: 2022,
+          genres: ['Action', 'Adventure', 'Comedy', 'Science Fiction'], poster_path: '',
+          overview: 'A laundromat owner is pulled into a multiverse of absurd versions of herself and has to save every one of them.',
+          wishlist: false, watched: true, favourite: true, rating: 5,
+          note: '', addedAt: '2026-01-25T17:05:00.000Z', watchedAt: '2026-01-26T20:40:00.000Z'
+        }
+      ];
+
+      function seed() {
+        if (!storage) return;
+        var saved = null;
+        FAKE.forEach(function (movie) { saved = storage.add(movie) || saved; });
+        render();
+        statusEl.textContent = saved ? 'Eight test movies are on the shelf.' : 'Could not write the test movies. This browser may be blocking localStorage.';
+      }
+
+      function render() {
+        var movies = storage ? storage.getAll() : (window.MovieStorage ? window.MovieStorage.getAll() : []);
+
+        shelfEl.textContent = '';
+        countEl.textContent = movies.length + (movies.length === 1 ? ' film' : ' films');
+
+        if (!movies.length) {
+          shelfEl.appendChild(ui.createEmptyState(
+            'No test movies yet',
+            'Press "Load 8 test movies" to fill the shelf.',
+            'Load test movies',
+            '#test-seed'
+          ));
+          return;
+        }
+
+        shelfEl.appendChild(ui.createShelf(null, movies, { label: '3D test shelf' }));
+      }
+
+      document.getElementById('test-seed').addEventListener('click', seed);
+      document.getElementById('test-clear').addEventListener('click', function () {
+        if (!storage) return;
+        var cleared = storage.clearAll();
+        render();
+        statusEl.textContent = cleared ? 'Shelf cleared.' : 'Could not clear the shelf.';
+      });
+
+      window.addEventListener('mms:collectionchange', render);
+
+      if (storage && storage.getAll().length === 0) seed();
+      else render();
+    })();
+  </script>
+</body>
+</html>
